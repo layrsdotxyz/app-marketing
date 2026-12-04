@@ -37,7 +37,7 @@ aws s3 cp "$artifact_dir/index.html" "s3://$bucket_name/current/index.html" \
   --region "$aws_region" \
   --cache-control 'public,max-age=60,must-revalidate' \
   --content-type 'text/html; charset=utf-8'
-for route in deployment demo adoption; do
+for route in deployment demo adoption terms privacypolicy; do
   [[ -f "$artifact_dir/$route.html" ]] || { echo "artifact requires $route.html" >&2; exit 66; }
   aws s3 cp "$artifact_dir/$route.html" "s3://$bucket_name/releases/$release_id/$route" \
     --region "$aws_region" \
@@ -65,6 +65,7 @@ aws cloudfront create-invalidation \
   --region "$aws_region" \
   --distribution-id "$distribution_id" \
   --paths '/' '/index.html' '/deployment' '/deployment.html' '/demo' '/demo.html' '/adoption' '/adoption.html' \
+    '/terms' '/terms.html' '/privacypolicy' '/privacypolicy.html' '/legal.css' '/legal/current.json' \
     '/adoption.js' '/deployment.js' '/site.js' '/styles.css' '/evidence.css' \
     '/media/layrs-privacy-demo.webm' '/media/layrs-privacy-demo.vtt' \
   --query Invalidation.Id \
