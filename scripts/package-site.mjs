@@ -6,6 +6,9 @@ import path from "node:path";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const output = path.join(root, "dist");
 const publicFiles = [
+  "terms.html",
+  "privacypolicy.html",
+  "legal.css",
   "index.html",
   "styles.css",
   "fonts-inlined.css",
@@ -29,7 +32,7 @@ const publicFiles = [
 
 // Brand assets ship as a directory so the kit download and the individual files
 // resolve from the same place the page references.
-const publicDirs = ["brand", "media"];
+const publicDirs = ["brand", "media", "legal"];
 
 await rm(output, { recursive: true, force: true });
 await mkdir(output, { recursive: true });
